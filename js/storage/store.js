@@ -1,0 +1,5 @@
+const key='smartplanogram-v02';
+export function load(){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+export function save(s){localStorage.setItem(key,JSON.stringify(s))}
+export function download(name,data,type='application/json'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+export function valid(s){return s&&Array.isArray(s.products)&&Array.isArray(s.demands)&&s.rack&&Array.isArray(s.rack.layers)&&s.products.every(p=>typeof p.id==='string'&&typeof p.name==='string'&&['w','h','d'].every(k=>Number.isFinite(p[k])&&p[k]>0&&p[k]<=3000))&&['w','h','d'].every(k=>Number.isFinite(s.rack[k])&&s.rack[k]>0&&s.rack[k]<=5000)&&s.rack.layers.length>0&&s.rack.layers.length<=12&&s.rack.layers.every(l=>Number.isFinite(l.y)&&l.y>=18&&l.y<s.rack.h&&Number.isFinite(l.d)&&l.d>0&&l.d<=s.rack.d)&&s.demands.every(q=>s.products.some(p=>p.id===q.id)&&Number.isInteger(q.qty)&&q.qty>=0&&q.qty<=500)}
